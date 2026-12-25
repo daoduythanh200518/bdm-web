@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
 import { SITE } from "@/config/site";
+import { CONTACT_CONSENT_TEXT, PRIVACY_POLICY_VERSION } from "@/config/privacy";
 
 const schema = z.object({
   name: z.string().min(2, "Họ tên quá ngắn"),
@@ -9,6 +10,8 @@ const schema = z.object({
   email: z.string().email().optional().or(z.literal("")),
   message: z.string().optional(),
   service: z.string().optional(),
+  // Bắt buộc có sự đồng ý rõ ràng trước khi xử lý dữ liệu cá nhân
+  consent: z.literal(true),
 });
 
 const RECIPIENT = process.env.CONTACT_TO || "hotro@biendongmedia.vn";
@@ -32,6 +35,12 @@ export async function POST(req: Request) {
           ${data.email ? `<p><strong>Email:</strong> ${escape(data.email)}</p>` : ""}
           ${data.service ? `<p><strong>Dịch vụ quan tâm:</strong> ${escape(data.service)}</p>` : ""}
           ${data.message ? `<p><strong>Nội dung:</strong><br>${escape(data.message).replace(/\n/g, "<br>")}</p>` : ""}
+        </div>
+        <div style="padding:14px 24px;font-size:12px;color:#444;border-top:1px solid #eee;line-height:1.6">
+          <strong>Bằng chứng đồng ý xử lý dữ liệu cá nhân (xoá email này sau 12 tháng kể từ lần liên hệ gần nhất, hoặc ngay khi khách không còn nhu cầu / yêu cầu xoá; trừ khi khách đã ký hợp đồng)</strong><br>
+          Thời điểm: ${new Date().toISOString()}<br>
+          Phiên bản chính sách: ${PRIVACY_POLICY_VERSION}<br>
+          Nội dung khách đã tích chọn: “${escape(CONTACT_CONSENT_TEXT)}”
         </div>
         <div style="padding:14px 24px;background:#f8f8f8;font-size:12px;color:#666;border-top:1px solid #eee">
           Email này được gửi tự động từ website ${SITE.domain}.
@@ -57,13 +66,12 @@ export async function POST(req: Request) {
         );
       }
     } else {
-      console.warn(
-        "[contact] RESEND_API_KEY chưa được cấu hình - lead chỉ được log ra console."
+      // Không ghi thông tin khách ra log; báo lỗi để khách gọi hotline thay vì mất yêu cầu
+      console.error("[contact] RESEND_API_KEY chưa được cấu hình.");
+      return NextResponse.json(
+        { ok: false, error: "Không thể gửi email. Vui lòng gọi hotline." },
+        { status: 503 }
       );
-      console.log("[contact] new lead:", {
-        ...data,
-        at: new Date().toISOString(),
-      });
     }
 
     return NextResponse.json({ ok: true });

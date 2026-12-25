@@ -8,8 +8,8 @@ export default function AboutSection() {
         <div className="max-w-[520px] mx-auto lg:max-w-none w-full">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-[#0a1930]">
             <Image
-              src="/images/team/hanh-trinh-15.png"
-              alt="Hành trình 15+ năm kinh nghiệm của Biển Đông Media"
+              src="/images/team/doi-ngu-bien-dong-media.jpg"
+              alt="Đội ngũ Biển Đông Media trao đổi về hiệu quả chiến dịch"
               fill
               // Ảnh này là LCP trên mobile (nằm ngay dưới hero) → không lazy-load
               loading="eager"
@@ -23,17 +23,17 @@ export default function AboutSection() {
             Biển Đông Media
           </h2>
           <p className="text-[var(--muted)] text-lg mb-5 font-medium">
-            Đối tác cao cấp nhất của Facebook tại Việt Nam
+            Truyền thông mạng xã hội và quảng cáo đa nền tảng
           </p>
           <div className="space-y-4 text-[15px] leading-relaxed text-[var(--foreground)]/80">
             <p>
-              <strong className="text-[var(--foreground)]">Biển Đông Media</strong> là công ty có vị thế vô cùng vững chắc trong lĩnh vực truyền thông, quảng cáo. Chúng tôi cung cấp toàn bộ các dịch vụ liên quan đến Facebook, Facebook Ads, Google Ads, Tiktok Ads,…
+              <strong className="text-[var(--foreground)]">Biển Đông Media</strong> là công ty hoạt động trong lĩnh vực truyền thông, quảng cáo. Chúng tôi cung cấp các dịch vụ liên quan đến Facebook, Facebook Ads, Google Ads, Tiktok Ads,…
             </p>
             <p>
-              Từ khi thành lập và hoạt động đến nay, Biển Đông Media luôn là cái tên được biết đến với sự uy tín, chuyên nghiệp, nhanh chóng, chính xác. Chúng tôi tự hào khi được công nhận là đối tác cao cấp nhất của Facebook.
+              Từ khi thành lập đến nay, Biển Đông Media luôn hướng tới cách làm việc uy tín, chuyên nghiệp, nhanh chóng và chính xác.
             </p>
             <p>
-              Với định hướng: <strong>ổn định, lâu dài, tối ưu</strong>, khách hàng có thể hoàn toàn tin tưởng và yên tâm khi sử dụng các dịch vụ của Biển Đông Media.
+              Với định hướng: <strong>ổn định, lâu dài, tối ưu</strong>, chúng tôi mong muốn trở thành đối tác đáng tin cậy của khách hàng.
             </p>
           </div>
           <Link href="/gioi-thieu" className="btn btn-primary mt-8">

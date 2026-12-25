@@ -10,10 +10,10 @@ const FAQS = [
     a: (
       <div className="space-y-2">
         <p>
-          <strong>Ngành hàng sạch:</strong> Gia dụng, Thời trang, Nông nghiệp, Nhà hàng, khách sạn, cafe, ăn uống, dịch vụ,…
+          <strong>Ngành hàng thông thường:</strong> Gia dụng, Thời trang, Nông nghiệp, Nhà hàng, khách sạn, cafe, ăn uống, dịch vụ,…
         </p>
         <p>
-          <strong>Ngành hàng VPCS:</strong> Thẩm mỹ viện, Spa, Giảm cân, Giảm béo (không phẫu thuật), VPCS nhẹ.
+          <strong>Ngành có điều kiện:</strong> Thẩm mỹ viện, Spa, Giảm cân, Giảm béo (không phẫu thuật) — chỉ nhận khi khách hàng có đủ giấy phép, hồ sơ quảng cáo theo quy định và nội dung tuân thủ chính sách nền tảng.
         </p>
         <p>
           <strong>Ngành hàng KHÔNG nhận:</strong> Vi phạm pháp luật Việt Nam, sản phẩm Y tế và Gia dụng liên quan COVID 19, vũ khí, hàng cháy nổ, lừa đảo, bài bạc.
@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: "Biển Đông Media share tài khoản quảng cáo như thế nào?",
-    a: "Bạn phải chuẩn bị sẵn một tài khoản facebook (hoặc via). Chúng tôi sẽ cung cấp quyền sử dụng tài khoản quảng cáo sang tài khoản đó. Bạn tạo chiến dịch quảng cáo phải tuân thủ quy định của Biển Đông Media.",
+    a: "Bạn phải chuẩn bị sẵn một tài khoản Facebook chính chủ. Chúng tôi sẽ cung cấp quyền sử dụng tài khoản quảng cáo sang tài khoản đó. Bạn tạo chiến dịch quảng cáo phải tuân thủ pháp luật, chính sách của nền tảng và quy định của Biển Đông Media.",
   },
   {
     q: "Tôi muốn trở thành đối tác lâu dài của Biển Đông Media thì sẽ nhận được ưu đãi gì không?",
@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Có những dịch vụ tôi muốn đề xuất nhưng không được liệt kê sẵn? Bên bạn có thể đưa ra giải pháp và cung cấp dịch vụ bổ sung cho tôi?",
-    a: "Với văn hoá luôn cố gắng giải quyết mọi vấn đề dù là nhỏ nhất! Chúng tôi luôn sẵn sàng lắng nghe và tư vấn cho Quý Khách Hàng. Nếu bạn có bất cứ nhu cầu gì liên quan đến Truyền Thông Mạng Xã Hội, chúng tôi đều có thể đưa ra giải pháp và giúp bạn giải quyết một cách nhanh nhất.",
+    a: "Với văn hoá luôn cố gắng giải quyết mọi vấn đề dù nhỏ! Chúng tôi luôn sẵn sàng lắng nghe và tư vấn cho Quý Khách Hàng. Nếu bạn có bất cứ nhu cầu gì liên quan đến Truyền Thông Mạng Xã Hội, chúng tôi đều có thể đưa ra giải pháp và giúp bạn giải quyết một cách nhanh chóng.",
   },
 ];
 

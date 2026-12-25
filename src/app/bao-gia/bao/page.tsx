@@ -6,7 +6,7 @@ import CallToAction from "@/components/ui/CallToAction";
 export const metadata: Metadata = buildPageMetadata({
   title: "Báo giá Báo chí",
   description:
-    "Bảng giá booking đăng bài PR trên các đầu báo lớn: VNExpress, VTV, Zing, Thanh Niên, Dân Trí. Giá ưu đãi cho đối tác của Biển Đông Media.",
+    "Bảng giá tham khảo booking đăng bài PR trên VNExpress, VTV, Zing, Thanh Niên, Dân Trí và nhiều đầu báo khác.",
   path: "/bao-gia/bao",
 });
 
@@ -28,7 +28,7 @@ export default function PressPricingPage() {
     <>
       <PageHeader
         title="Báo giá Báo chí"
-        subtitle="Đối tác cao cấp của các đầu báo hàng đầu Việt Nam. Giá niêm yết dưới đây là giá khởi điểm, ưu đãi theo khối lượng bài."
+        subtitle="Nhận booking đăng bài PR trên nhiều đầu báo. Giá dưới đây là giá khởi điểm để tham khảo, có ưu đãi theo khối lượng bài."
         crumbs={[
           { label: "Báo giá", href: "/bao-gia" },
           { label: "Báo giá Báo" },
@@ -38,7 +38,7 @@ export default function PressPricingPage() {
       <section className="section-y bg-[var(--background)]">
         <div className="container-x">
           <div className="bg-[var(--muted-bg)] rounded-2xl p-4 md:p-5 mb-6 md:mb-8 text-[14px] md:text-[15px] text-[var(--foreground)] border border-[var(--primary)]/30 leading-relaxed font-bold text-center">
-            <strong>Lưu ý:</strong> Giá báo thay đổi liên tục nên Khách hàng vui lòng liên hệ hotline để được báo giá chi tiết và ưu đãi tốt nhất.
+            <strong>Lưu ý:</strong> Giá báo thay đổi liên tục nên Khách hàng vui lòng liên hệ hotline để được báo giá chính xác tại thời điểm đặt bài.
           </div>
 
           {/* Mobile: card stack */}
@@ -70,7 +70,7 @@ export default function PressPricingPage() {
                 <tr>
                   <th className="text-left p-4 font-semibold whitespace-nowrap">Đầu báo</th>
                   <th className="text-left p-4 font-semibold">Chuyên mục</th>
-                  <th className="text-right p-4 font-semibold whitespace-nowrap">Giá niêm yết</th>
+                  <th className="text-right p-4 font-semibold whitespace-nowrap">Giá tham khảo</th>
                   <th className="text-center p-4 font-semibold whitespace-nowrap">Thời gian</th>
                 </tr>
               </thead>
@@ -95,7 +95,7 @@ export default function PressPricingPage() {
       <CallToAction
         variant="soft"
         title="Muốn báo giá đầu báo chưa có trong danh sách?"
-        description="Biển Đông Media có quan hệ với hơn 50 đầu báo lớn nhỏ. Liên hệ để nhận báo giá cho bất kỳ đầu báo nào bạn cần."
+        description="Liên hệ và cho chúng tôi biết đầu báo bạn cần để được kiểm tra và báo giá."
         secondaryLabel="Gửi yêu cầu"
       />
     </>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -10,6 +11,7 @@ z.config({ jitless: true });
 import { Phone, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { SITE } from "@/config/site";
+import { CONTACT_CONSENT_TEXT } from "@/config/privacy";
 
 const schema = z.object({
   name: z.string().min(2, "Vui lòng nhập họ tên"),
@@ -18,6 +20,7 @@ const schema = z.object({
     .min(9, "Số điện thoại không hợp lệ")
     .regex(/^[0-9+\-.\s]+$/, "Số điện thoại chỉ chứa số"),
   message: z.string().optional(),
+  consent: z.boolean().refine((v) => v, "Vui lòng đồng ý để chúng tôi có thể liên hệ tư vấn"),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -29,7 +32,11 @@ export default function ContactBanner() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    // Không tích sẵn: sự đồng ý phải do khách chủ động thể hiện
+    defaultValues: { consent: false },
+  });
 
   const onSubmit = async (data: FormData) => {
     setSubmitting(true);
@@ -134,6 +141,32 @@ export default function ContactBanner() {
                 placeholder="Mô tả ngắn gọn nhu cầu..."
                 className="w-full px-4 py-3 bg-[var(--background)] border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-[14px] text-[var(--foreground)] placeholder:text-[var(--muted)] resize-none"
               />
+            </div>
+            <div>
+              <label className="flex items-start gap-2.5 text-[12.5px] leading-relaxed cursor-pointer">
+                <input
+                  type="checkbox"
+                  {...register("consent")}
+                  aria-invalid={!!errors.consent}
+                  aria-describedby={errors.consent ? "consent-error" : undefined}
+                  className="mt-0.5 w-[18px] h-[18px] shrink-0 accent-[var(--primary)]"
+                />
+                <span>
+                  {CONTACT_CONSENT_TEXT} <span className="text-red-500">*</span>
+                </span>
+              </label>
+              <Link
+                href="/chinh-sach-bao-mat"
+                target="_blank"
+                className="inline-block mt-1.5 ml-7 text-[12.5px] font-semibold text-[var(--primary-text)] underline"
+              >
+                Xem Chính sách bảo mật
+              </Link>
+              {errors.consent && (
+                <p id="consent-error" className="text-red-500 text-[12px] mt-1 ml-7">
+                  {errors.consent.message}
+                </p>
+              )}
             </div>
             <button
               type="submit"

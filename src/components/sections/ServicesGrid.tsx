@@ -11,7 +11,7 @@ export default function ServicesGrid() {
         <SectionHeading
           eyebrow="Đa dạng dịch vụ"
           title="Giải pháp Digital Marketing hiệu quả"
-          subtitle="Với các nền tảng quảng cáo hàng đầu — Facebook, Google, TikTok, Instagram"
+          subtitle="Trên các nền tảng Facebook, Google, TikTok, Instagram"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">

@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/bao-gia/bao`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tin-tuc`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/lien-he`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/chinh-sach-bao-mat`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = Object.keys(SERVICE_DETAILS).map(

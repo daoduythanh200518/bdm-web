@@ -72,7 +72,7 @@ export default function ServiceDetailView({ data }: { data: SD }) {
         <div className="container-x">
           <SectionHeading
             title="Điểm nổi bật của dịch vụ"
-            subtitle="Cam kết mang đến trải nghiệm tốt nhất cho khách hàng"
+            subtitle="Những gì khách hàng nhận được khi sử dụng dịch vụ"
             size="md"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">

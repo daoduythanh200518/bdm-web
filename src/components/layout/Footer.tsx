@@ -38,6 +38,14 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/chinh-sach-bao-mat"
+                className="hover:text-[var(--primary)] transition-colors"
+              >
+                Chính sách bảo mật
+              </Link>
+            </li>
           </ul>
         </div>
 

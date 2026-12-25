@@ -20,7 +20,7 @@ const PACKAGES = [
     price: "10%",
     priceNote: "Phí quản lý",
     features: [
-      "Tài khoản Facebook VIA",
+      "Tài khoản quảng cáo Facebook",
       "Ngân sách từ 5 triệu/tháng",
       "Hỗ trợ kỹ thuật giờ hành chính",
       "Tư vấn target cơ bản",
@@ -50,7 +50,7 @@ const PACKAGES = [
     priceNote: "Phí quản lý",
     features: [
       "Tài khoản BM / Agency cao cấp",
-      "Ngân sách không giới hạn",
+      "Ngân sách linh hoạt theo nhu cầu",
       "Account Manager riêng",
       "Ưu tiên kháng tài khoản",
       "Báo cáo realtime + tuỳ biến",
@@ -74,7 +74,7 @@ export default function PricingPage() {
     <>
       <PageHeader
         title="Bảng giá dịch vụ"
-        subtitle="Giá cạnh tranh nhất thị trường — minh bạch, không phát sinh. Liên hệ hotline để nhận báo giá chi tiết cho dự án của bạn."
+        subtitle="Phí quản lý tài khoản từ 6%, báo giá rõ ràng theo từng dịch vụ. Liên hệ hotline để nhận báo giá chi tiết cho dự án của bạn."
         crumbs={[{ label: "Báo giá" }]}
       />
 
@@ -97,7 +97,7 @@ export default function PricingPage() {
               >
                 {p.featured && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[var(--card)] text-[var(--card-foreground)] text-[var(--primary-text)] px-4 py-1 rounded-full text-[11px] md:text-[12px] font-bold uppercase tracking-wider shadow-lg whitespace-nowrap">
-                    Phổ biến nhất
+                    Đề xuất
                   </div>
                 )}
                 <h3 className={`font-extrabold text-xl md:text-2xl mb-1 ${p.featured ? "text-[var(--primary-foreground)]" : ""}`}>
@@ -139,7 +139,7 @@ export default function PricingPage() {
         <div className="container-x">
           <SectionHeading
             title="Giá các dịch vụ khác"
-            subtitle="Tham khảo mức giá khởi điểm — liên hệ để nhận báo giá chi tiết"
+            subtitle="Giá tham khảo là phí dịch vụ của Biển Đông Media, chưa gồm phí do nền tảng thu (nếu có) — liên hệ để nhận báo giá chi tiết"
             size="md"
           />
 

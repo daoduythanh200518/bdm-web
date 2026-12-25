@@ -14,23 +14,13 @@ type Slide = {
   desc: string;
   image: string;
   overlay: string;
-  /** Ảnh đã là banner chứa sẵn text/mockup — dùng contain + blur + overlay mạnh để text hero nổi lên */
-  bannerImage?: boolean;
 };
 
 const SLIDES: Slide[] = [
   {
-    eyebrow: "CÔNG TY TRUYỀN THÔNG MẠNG XÃ HỘI SỐ 1 VIỆT NAM",
-    title: "Biển Đông Media",
-    desc: "Cung cấp tài khoản quảng cáo: Facebook, TikTok, Google… Dịch vụ Facebook, Google, TikTok, Instagram, Booking truyền thông, KOLs.",
-    image: "/images/hero-anh-bia-bdm.png",
-    overlay: "from-[#f6a12a]/80 via-[#ff8a00]/70 to-[#c57100]/85",
-    bannerImage: true,
-  },
-  {
-    eyebrow: "ĐỐI TÁC CAO CẤP NHẤT CỦA FACEBOOK",
+    eyebrow: "BIỂN ĐÔNG MEDIA — AGENCY MARKETING",
     title: "Tài khoản quảng cáo\nbền bỉ",
-    desc: "Đội ngũ Support Facebook đồng hành cùng bạn 24/7. Phí quản lý chỉ từ 6%.",
+    desc: "Đội ngũ hỗ trợ quảng cáo đồng hành cùng bạn 24/7. Phí quản lý chỉ từ 6%.",
     image: "/images/services/banner-dv1.jpg",
     overlay: "from-[#0f7ac2]/85 via-[#1d98e8]/70 to-[#062f73]/90",
   },
@@ -70,9 +60,7 @@ export default function HeroSlider() {
             return (
             <div className="embla__slide" key={i}>
               <div
-                className={`relative w-full text-white overflow-hidden min-h-[420px] sm:min-h-[480px] md:min-h-[540px] lg:min-h-[600px] flex items-center ${
-                  s.bannerImage ? "bg-[#f6a12a]" : "bg-[#32373c]"
-                }`}
+                className="relative w-full text-white overflow-hidden min-h-[420px] sm:min-h-[480px] md:min-h-[540px] lg:min-h-[600px] flex items-center bg-[#32373c]"
               >
                 <Image
                   src={s.image}
@@ -82,11 +70,7 @@ export default function HeroSlider() {
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "auto"}
                   sizes="100vw"
-                  className={
-                    s.bannerImage
-                      ? "object-contain md:object-cover object-center scale-95 md:scale-100 blur-[2px] md:blur-[1.5px] opacity-90"
-                      : "object-cover"
-                  }
+                  className="object-cover"
                 />
                 <div className={`absolute inset-0 bg-gradient-to-br ${s.overlay} pointer-events-none`} />
                 <div className="absolute -top-20 -right-10 w-64 h-64 md:w-96 md:h-96 rounded-full bg-white/10 blur-3xl pointer-events-none" />
