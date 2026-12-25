@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY } from "@/config/company";
 import { SITE } from "@/config/site";
 import type { NewsItem } from "@/types";
 
@@ -93,6 +94,8 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE.name,
+    legalName: COMPANY.legalName,
+    taxID: COMPANY.registrationNumber,
     url: SITE.url,
     logo: `${SITE.url}/images/logo/logo.png`,
     image: `${SITE.url}${DEFAULT_OG_IMAGE.url}`,

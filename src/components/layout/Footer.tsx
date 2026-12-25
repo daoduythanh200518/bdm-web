@@ -1,7 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import { COMPANY, companyRegistrationText } from "@/config/company";
 import { SITE, NAV } from "@/config/site";
+
+const POLICY_LINKS = [
+  { href: "/chinh-sach-bao-mat", label: "Chính sách bảo mật" },
+  { href: "/quyen-va-nghia-vu", label: "Quyền và nghĩa vụ các bên" },
+  { href: "/tiep-nhan-khieu-nai", label: "Tiếp nhận phản ánh, khiếu nại" },
+];
 
 export default function Footer() {
   return (
@@ -38,14 +45,6 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/chinh-sach-bao-mat"
-                className="hover:text-[var(--primary)] transition-colors"
-              >
-                Chính sách bảo mật
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -120,11 +119,37 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
+        <div className="container-x py-6 flex flex-col lg:flex-row lg:justify-between gap-5 text-[12.5px] leading-relaxed">
+          <div className="space-y-1 text-gray-400">
+            <p className="font-bold text-[13.5px] text-gray-200 uppercase">{COMPANY.legalName}</p>
+            <p>Mã số doanh nghiệp/Mã số thuế: {companyRegistrationText()}</p>
+            <p>
+              Người đại diện: {COMPANY.representative} – {COMPANY.representativeTitle}
+            </p>
+            <p>Trụ sở: {SITE.address}</p>
+            <p>
+              Điện thoại:{" "}
+              <a href={`tel:${COMPANY.phoneRaw}`} className="hover:text-white">
+                {COMPANY.phone}
+              </a>
+            </p>
+          </div>
+          <ul className="space-y-2 lg:text-right">
+            {POLICY_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-[var(--primary)] transition-colors">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
         <div className="container-x py-5 text-[12px] text-gray-400 flex flex-col md:flex-row justify-between gap-2">
           <span>
-            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            © {new Date().getFullYear()} {COMPANY.legalName}. Bảo lưu mọi quyền.
           </span>
-          <span>Designed with care for Vietnamese businesses.</span>
         </div>
       </div>
     </footer>

@@ -14,7 +14,7 @@ const schema = z.object({
   consent: z.literal(true),
 });
 
-const RECIPIENT = process.env.CONTACT_TO || "hotro@biendongmedia.vn";
+const RECIPIENT = process.env.CONTACT_TO || SITE.supportEmail;
 const FROM = process.env.CONTACT_FROM || "Biển Đông Media <onboarding@resend.dev>";
 
 export async function POST(req: Request) {

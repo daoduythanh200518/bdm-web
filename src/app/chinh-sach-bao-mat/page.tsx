@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/sections/PageHeader";
+import LegalDocument, { type LegalSection } from "@/components/sections/LegalDocument";
 import { PRIVACY_POLICY_DATE } from "@/config/privacy";
-import { SITE } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -11,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/chinh-sach-bao-mat",
 });
 
-const SECTIONS: { heading: string; items: string[] }[] = [
+const SECTIONS: LegalSection[] = [
   {
     heading: "1. Dữ liệu và mục đích thu thập",
     items: [
@@ -68,43 +67,6 @@ const SECTIONS: { heading: string; items: string[] }[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <PageHeader
-        title="Chính sách bảo mật"
-        subtitle={`Áp dụng cho website ${SITE.domain}. Cập nhật ngày ${PRIVACY_POLICY_DATE}.`}
-        crumbs={[{ label: "Chính sách bảo mật" }]}
-      />
-      <section className="section-y bg-[var(--background)]">
-        <div className="container-x max-w-4xl space-y-7 text-[14.5px] md:text-[15px] leading-relaxed">
-          {SECTIONS.map((s) => (
-            <div key={s.heading}>
-              <h2 className="text-lg md:text-xl font-bold mb-2.5">{s.heading}</h2>
-              <ul className="list-disc pl-5 space-y-1.5 text-[var(--foreground)]/85">
-                {s.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="bg-[var(--muted-bg)] rounded-2xl p-5 md:p-6 border border-[var(--border)]">
-            <h2 className="text-lg md:text-xl font-bold mb-2.5">Thông tin liên hệ</h2>
-            <p>{SITE.name}</p>
-            <p>Địa chỉ: {SITE.address}</p>
-            <p>
-              Email:{" "}
-              <a href={`mailto:${SITE.supportEmail}`} className="underline text-[var(--primary-text)]">
-                {SITE.supportEmail}
-              </a>
-            </p>
-            <p>
-              Hotline:{" "}
-              <a href={`tel:${SITE.hotlineRaw}`} className="underline text-[var(--primary-text)]">
-                {SITE.hotline}
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
+    <LegalDocument title="Chính sách bảo mật" updatedAt={PRIVACY_POLICY_DATE} sections={SECTIONS} />
   );
 }

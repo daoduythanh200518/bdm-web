@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/bao-gia/bao`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tin-tuc`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/lien-he`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/quyen-va-nghia-vu`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/tiep-nhan-khieu-nai`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/chinh-sach-bao-mat`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
