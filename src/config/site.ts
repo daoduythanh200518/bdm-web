@@ -39,6 +39,5 @@ export const NAV: NavItem[] = [
       { label: "Báo giá Báo", href: "/bao-gia/bao" },
     ],
   },
-  { label: "Tin tức mới", href: "/tin-tuc" },
   { label: "Liên hệ", href: "/lien-he" },
 ];

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { COMPANY } from "@/config/company";
 import { SITE } from "@/config/site";
-import type { NewsItem } from "@/types";
 
 /** Ảnh chia sẻ mặc định (Facebook/Zalo) — chuẩn 1200x630 */
 const DEFAULT_OG_IMAGE = {
@@ -21,17 +20,6 @@ export function toMetaDescription(text: string): string {
   const lastSpace = cut.lastIndexOf(" ");
   const head = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
   return `${head.replace(/[\s,.;:–—-]+$/, "")}…`;
-}
-
-/** "18/04/2026" → "2026-04-18" (ISO 8601 cho Open Graph & schema.org) */
-export function toIsoDate(viDate: string): string | undefined {
-  const m = viDate.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
-}
-
-/** Ảnh chia sẻ 1200x630 của bài viết (JPG nhẹ, tạo sẵn từ ảnh bìa bài) */
-export function newsShareImage(slug: string): string {
-  return `/images/news/og/${slug}.jpg`;
 }
 
 type PageMetadataInput = {
@@ -109,26 +97,5 @@ export function organizationJsonLd() {
       addressCountry: "VN",
     },
     sameAs: [SITE.messenger],
-  };
-}
-
-/** Schema.org Article cho trang chi tiết tin tức */
-export function articleJsonLd(item: NewsItem) {
-  const url = `${SITE.url}/tin-tuc/${item.slug}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: item.title,
-    description: toMetaDescription(item.excerpt),
-    image: [`${SITE.url}${newsShareImage(item.slug)}`, `${SITE.url}${item.image}`],
-    datePublished: toIsoDate(item.date),
-    mainEntityOfPage: url,
-    url,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: {
-      "@type": "Organization",
-      name: SITE.name,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo/logo.png` },
-    },
   };
 }

@@ -36,15 +36,3 @@ export type ServiceDetail = {
   benefits: string[];
   details?: ServiceDetailSection[];
 };
-
-export type NewsItem = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string;
-  readTime: string;
-  variant: "orange" | "blue" | "purple" | "dark" | "light";
-  image: string;
-  content: string[];
-};

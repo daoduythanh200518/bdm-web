@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Mục Tin tức đã gỡ: link cũ (Google, Facebook) đưa về trang chủ thay vì báo lỗi 404
+  async redirects() {
+    return [{ source: "/tin-tuc/:path*", destination: "/", permanent: false }];
+  },
   // Header bảo mật cơ bản cho mọi route (HSTS đã do Vercel thêm sẵn)
   async headers() {
     return [
